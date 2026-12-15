@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1b1d18">
   <title>Something is on its way</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,10 +14,10 @@
       --cream: #ffffff;
     }
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; overscroll-behavior-y: none; background: #1b1d18; }
 
     body {
-      background: #000;
+      background: #1b1d18;
       font-family: "Helvetica Neue", Arial, sans-serif;
       color: #fff;
     }
@@ -24,9 +25,11 @@
     /* ---------- Fixed background video ---------- */
     .bg-video {
       position: fixed;
-      inset: 0;
+      top: 0; left: 0; right: 0;
       width: 100%;
       height: 100%;
+      height: 100lvh;                   /* the tallest the screen gets, so phone address/tool bars never uncover black */
+      min-height: 100%;
       object-fit: cover;
       z-index: 0;
     }
@@ -34,7 +37,10 @@
     /* light neutral shade (no colour tint) so the cream text stays readable */
     .shade {
       position: fixed;
-      inset: 0;
+      top: 0; left: 0; right: 0;
+      height: 100%;
+      height: 100lvh;
+      min-height: 100%;
       z-index: 1;
       pointer-events: none;
       background: linear-gradient(to bottom, rgba(0,0,0,.45), rgba(0,0,0,.55));
