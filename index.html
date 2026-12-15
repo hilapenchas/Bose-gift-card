@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Something is on its way</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,400&family=Lexend:wght@300;400;500;600;700&family=Sacramento&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --green: #0b4a3b;
+      --cream: #ffffff;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: #000;
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      color: #fff;
+    }
+
+    /* ---------- Fixed background video ---------- */
+    .bg-video {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+
+    /* light neutral shade (no colour tint) so the cream text stays readable */
+    .shade {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: linear-gradient(to bottom, rgba(0,0,0,.45), rgba(0,0,0,.55));
+    }
+
+    section {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1.5rem;
+    }
+
+    /* ---------- Hero ---------- */
+    #hero { --cream-text: #ffffff; color: var(--cream-text); }
+
+    /* headline + SCROLL + arrows, centred on the screen both ways */
+    .hero-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    h1 {
+      font-family: "Fraunces", Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-weight: 400;
+      /* scales with the screen's width and height, within sensible limits */
+      font-size: clamp(2rem, min(7vw, 11vh), 7rem);
+      line-height: 1.15;
+      letter-spacing: .02em;
+      text-shadow: none;
+    }
+
+    /* SCROLL + two chevrons, all one link down to the card */
+    .scroll-hint {
+      margin-top: 1.6rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+      color: var(--cream-text);
+    }
+    .scroll-hint .word {
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      font-size: clamp(.7rem, .6rem + .35vw, 1rem);
+      font-weight: 500;
+      letter-spacing: .42em;
+      padding-left: .42em;              /* balances trailing letter-spacing */
+      text-transform: uppercase;
+    }
+    .scroll-hint svg {
+      width: 22px;
+      height: 12px;
+      margin-top: -2px;
+      opacity: 0;
+      animation: arrow 1.9s ease-in-out infinite;
+    }
+    .scroll-hint .word + svg { margin-top: .9rem; }
+    .scroll-hint svg:last-child { animation-delay: .3s; }   /* second follows the first */
+    @keyframes arrow {
+      0%   { opacity: 0;  transform: translateY(-5px); }
+      45%  { opacity: 1; }
+      100% { opacity: 0;  transform: translateY(7px); }
+    }
+
+    /* ---------- Holiday gift card ---------- */
+    .card-stage { perspective: 1400px; }
+
+    .card {
+      /* everything inside is sized in cqw so it scales with the card */
+      container-type: inline-size;
+      /* sized to the window by width AND height (card is 1.41:1), with room around it */
+      width: min(86vw, calc((100vh - 6rem) * 1.41), 1400px);
+      width: min(86vw, calc((100svh - 6rem) * 1.41), 1400px);
+      aspect-ratio: 1.41;
+      position: relative;
+      overflow: hidden;
+      border-radius: 0;
+      /* paper, tree and divider are all baked into this image (1400x993) */
+      background: var(--cream) url("images/card-white.webp") center / 100% 100% no-repeat;
+      color: var(--green);
+      font-family: "Lexend", "Helvetica Neue", Arial, sans-serif;
+      box-shadow: 0 40px 90px rgba(0,0,0,.55), 0 10px 25px rgba(0,0,0,.35);
+
+      /* opacity and position are driven by the scroll position (see the script),
+         so the card glides in exactly as fast as you scroll to it */
+      will-change: transform, opacity;
+    }
+
+    /* right half: one centred text block */
+    .copy {
+      position: absolute;
+      left: 50%;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0 2.5cqw;
+    }
+    /* heading + subtitle: the block is centred; inside it the subtitle starts
+       right beside the bottom end of the "y" in "Merry" */
+    .title {
+      --h2: 6.3cqw;                     /* heading size; the offset below scales with it */
+      --y-end: 2.6;                     /* just right of the y's tail, in heading-sizes from the left */
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .copy h2 {
+      font-family: "Sacramento", "Snell Roundhand", cursive;
+      font-weight: 400;
+      font-size: var(--h2);
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .copy .sub {
+      margin-left: calc(var(--h2) * var(--y-end));
+      margin-top: calc(var(--h2) * -.2);   /* level with the bottom of the y's tail */
+      font-size: 1.05cqw;
+      font-weight: 600;
+      letter-spacing: .36em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .copy .body {
+      margin-top: 2.6cqw;
+      max-width: 44cqw;                 /* wide, so the lines aren't squeezed */
+    }
+    .copy .body p {
+      font-size: 1.5cqw;
+      font-weight: 400;
+      line-height: 1.65;
+      margin-top: 1.25cqw;              /* gap between paragraphs */
+      text-wrap: balance;               /* avoids one-word last lines */
+    }
+    .copy .body p:first-child { margin-top: 0; }
+    .copy .body p.dear { font-weight: 500; }
+    /* the Bose logo sits inline in the sentence, sized to the text */
+    .bose-logo {
+      height: 1em;
+      width: auto;
+      vertical-align: -.12em;
+      display: inline-block;
+    }
+
+    .btn {
+      display: block;
+      width: 35cqw;
+      margin-top: 1.8cqw;
+      padding: 1.1cqw 0;
+      border-radius: .6cqw;
+      background: var(--green);
+      color: #fff;
+      text-decoration: none;
+      font-size: 1.05cqw;
+      font-weight: 500;
+      letter-spacing: .26em;
+      text-transform: uppercase;
+      padding-left: .26em;
+      transition: background .2s;
+    }
+    .btn:hover { background: #0e5d4a; }
+
+    .copy .closing {
+      margin-top: 1.4cqw;
+      font-size: 1.5cqw;
+      font-weight: 400;
+      line-height: 1.55;
+    }
+    .signoff {
+      margin-top: .6cqw;
+      display: flex;
+      align-items: center;
+      gap: 2cqw;
+    }
+    .signoff .yours {
+      font-family: "Sacramento", cursive;
+      font-size: 3.4cqw;
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .signoff img { height: 5.4cqw; width: auto; display: block; }
+
+    .card-tree { display: none; }
+
+    /* ---------- Small / short screens: stack the card (tree on top, text below) ---------- */
+    @media (max-width: 940px), (max-height: 640px) {
+      .card {
+        width: min(90vw, 490px);
+        aspect-ratio: auto;
+        background: var(--cream) url("images/card-paper-white.webp") center / cover no-repeat;
+        padding: 9cqw 8cqw 10cqw;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .card-tree {
+        display: block;
+        width: 62cqw;
+        height: auto;
+        /* feather the edges so the image's own paper melts into the card's */
+        -webkit-mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent),
+                            linear-gradient(to bottom, transparent, #000 7%, #000 93%, transparent);
+        -webkit-mask-composite: source-in;
+        mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent),
+                    linear-gradient(to bottom, transparent, #000 7%, #000 93%, transparent);
+        mask-composite: intersect;
+      }
+      .copy {
+        position: static;
+        width: 100%;
+        padding: 0;
+        margin-top: 3cqw;
+      }
+      .title { --h2: 12.5cqw; }
+      .copy .sub { font-size: 2.7cqw; letter-spacing: .2em; }
+      .copy .body { margin-top: 6cqw; max-width: none; }
+      .copy .body p { font-size: 4.9cqw; line-height: 1.65; margin-top: 4.6cqw; }
+      .btn {
+        width: 78cqw;
+        margin-top: 7cqw;
+        padding: 3.6cqw 0;
+        padding-left: .26em;
+        border-radius: 1.6cqw;
+        font-size: 3cqw;
+      }
+      .copy .closing { margin-top: 6cqw; font-size: 4.9cqw; line-height: 1.55; }
+      .signoff { margin-top: 1cqw; gap: 4cqw; }
+      .signoff .yours { font-size: 9.5cqw; }
+      .signoff img { height: 12cqw; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .scroll-hint svg { animation: none; opacity: .8; }
+    }
+  </style>
+</head>
+<body>
+  <video class="bg-video" id="bg" autoplay muted loop playsinline preload="auto">
+    <source src="Bose%20video%20new.mp4" type="video/mp4">
+  </video>
+  <div class="shade"></div>
+
+  <!-- Section 1: headline + scroll arrows -->
+  <section id="hero">
+    <div class="hero-inner">
+      <h1>Something is on its way</h1>
+
+      <a class="scroll-hint" href="#gift" aria-label="Scroll down">
+        <span class="word">Scroll</span>
+        <svg viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l9 8 9-8"/></svg>
+        <svg viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l9 8 9-8"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- Section 2: the card flows in -->
+  <section id="gift">
+    <div class="card-stage">
+      <div class="card" id="card">
+
+        <!-- Wide layout: tree + divider are part of the card background image.
+             Stacked layout (small screens): this tree image is shown instead. -->
+        <img class="card-tree" src="images/card-tree-white.webp" alt="" width="520" height="618">
+
+        <!-- RIGHT: message -->
+        <div class="copy">
+          <div class="title">
+            <h2>Merr<span id="ychar">y</span> Christmas</h2>
+            <div class="sub">And Happy New Year</div>
+          </div>
+
+          <div class="body">
+            <p class="dear">Dear [name],</p>
+            <p>You've spent the year listening for alerts, spotting unusual signals, and making sure nothing gets missed.</p>
+            <p>Now, it's time to change the frequency.</p>
+            <p>As the year comes to a close, we'd like to say thank you with a little something from <img class="bose-logo" src="images/bose-wordmark.png" alt="BOSE" onerror="this.replaceWith(document.createTextNode('BOSE'))">.</p>
+            <p>Here's to more of your favorite voices, fewer unwanted interruptions, and more signals worth tuning in to.</p>
+          </div>
+
+          <a class="btn" href="#">Redeem my gift card</a>
+
+          <p class="closing">Wishing you a great year ahead,</p>
+
+          <div class="signoff">
+            <span class="yours">Yours,</span>
+
+            <img src="images/logo-viola-ventures.png" alt="Viola Ventures">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // ---- Background video: make sure it starts even if autoplay is skipped ----
+    const v = document.getElementById('bg');
+    v.muted = true;
+    v.play().catch(() => document.addEventListener('click', () => v.play(), { once: true }));
+
+    // ---- The card flows in with the scroll: it rises and fades in as you scroll down to it,
+    //      and eases back out if you scroll up. A little smoothing keeps mouse-wheel jumps soft. ----
+    const card = document.getElementById('card');
+    const gift = document.getElementById('gift');
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const ease = t => t * t * (3 - 2 * t);              // gentle start, gentle landing
+    let cur = 0, target = 0, raf = 0;
+
+    function apply() {
+      card.style.opacity = cur;
+      card.style.transform = cur >= 1
+        ? 'none'                                          // settled: no leftover transform (keeps text crisp)
+        : `translate3d(0, ${(1 - cur) * 90}px, 0) scale(${0.97 + 0.03 * cur})`;
+    }
+    function tick() {
+      raf = 0;
+      cur += (target - cur) * 0.25;                       // glide toward where the scroll says it should be
+      if (Math.abs(target - cur) < 0.001) cur = target;
+      apply();
+      if (cur !== target) raf = requestAnimationFrame(tick);
+    }
+    function measure() {
+      // where the card sits on screen, ignoring its own animation offset
+      const h = card.offsetHeight;
+      const cardTop = gift.getBoundingClientRect().top + (gift.offsetHeight - h) / 2;
+      // 0 when the card's top edge first peeks in at the bottom of the screen,
+      // 1 once the card has risen about halfway up the screen (a short scroll = a quick entrance)
+      const t = Math.min(1, Math.max(0, (innerHeight - cardTop) / ((innerHeight / 2 + h / 2) * 0.55)));
+      target = reduce ? 1 : ease(t);
+      if (!raf) raf = requestAnimationFrame(tick);
+    }
+    apply();
+    addEventListener('scroll', measure, { passive: true });
+    addEventListener('resize', measure);
+    measure();
+  </script>
+</body>
+</html>
