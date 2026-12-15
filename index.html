@@ -90,6 +90,26 @@
       text-shadow: none;
     }
 
+    /* Viola logo above the opening text, on a white panel so the dark logo reads over the video */
+    .hero-logo {
+      width: clamp(120px, 18vw, 190px);
+      height: auto;
+      background: #fff;
+      padding: .6rem 1rem;
+      border-radius: 12px;
+      margin-bottom: clamp(1.2rem, 4vh, 2.2rem);
+    }
+    .hero-inner { max-width: min(92vw, 56rem); }
+    .hero-inner h1 { font-size: clamp(1.5rem, min(4.2vw, 6.5vh), 3.4rem); }
+    .hero-sub {
+      margin: 1.2rem 0 0;
+      font-family: "Fraunces", Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-size: clamp(1.5rem, min(4.2vw, 6.5vh), 3.4rem);
+      line-height: 1.15;
+      letter-spacing: .02em;
+    }
+
     /* SCROLL + two chevrons, all one link down to the card */
     .scroll-hint {
       margin-top: 1.6rem;
@@ -346,7 +366,9 @@
   <!-- Section 1: headline + scroll arrows -->
   <section id="hero">
     <div class="hero-inner">
-      <h1>Something is on its way</h1>
+      <img class="hero-logo" src="images/logo-viola-ventures.png" alt="Viola Ventures">
+      <h1>You've spent the year listening for alerts, spotting unusual signals, and making sure nothing gets missed.</h1>
+      <p class="hero-sub">Now, it's time to change the frequency.</p>
 
       <a class="scroll-hint" href="#gift" aria-label="Scroll down">
         <span class="word">Scroll</span>
