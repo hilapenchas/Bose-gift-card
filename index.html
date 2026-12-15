@@ -7,7 +7,7 @@
   <title>Something is on its way</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,400&family=Lexend:wght@300;400;500;600;700&family=Sacramento&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,400&family=Montserrat:wght@400;500;600&family=Lexend:wght@300;400;500;600;700&family=Sacramento&display=swap" rel="stylesheet">
   <style>
     :root {
       --green: #0b4a3b;
@@ -43,7 +43,7 @@
       min-height: 100%;
       z-index: 1;
       pointer-events: none;
-      background: linear-gradient(to bottom, rgba(0,0,0,.45), rgba(0,0,0,.55));
+      background: linear-gradient(to bottom, rgba(0,0,0,.25), rgba(0,0,0,.35));
     }
 
     section {
@@ -62,9 +62,11 @@
     /* ---------- Hero ---------- */
     #hero { --cream-text: #ffffff; color: var(--cream-text); }
 
-    /* each scene settles into place, so one scroll moves you one scene */
-    html { scroll-snap-type: y proximity; }
-    #hero, #gift { scroll-snap-align: start; }
+    /* No CSS scroll-snap: "proximity" snapped small scrolls straight back, which felt stuck.
+       When the card fits on screen there are just two scenes and the script moves between them with one
+       scroll / swipe / key press in either direction, so native scrolling is switched off there.
+       When the card is taller than the screen it scrolls freely. */
+    html.fit, html.fit body { overflow: hidden; }
 
     /* the card scene starts partway up the opening screen, so it takes a much shorter scroll to reach it;
        the empty part of the scene lets clicks through to what is underneath */
@@ -91,24 +93,38 @@
       text-wrap: balance;               /* even line lengths, no lone last word */
     }
 
-    /* Viola logo above the headline, and the two lines of text below it */
-    /* the real logo (coloured V, white lettering) sits straight on the video */
-    .hero-logo { display: block; line-height: 0; margin-bottom: clamp(1rem, 3.4vh, 2rem); transition: opacity .2s; }
-    .hero-logo:hover { opacity: .8; }
-    .hero-logo img { height: clamp(3rem, min(8vw, 10vh), 5.2rem); width: auto; display: block; }
-    .hero-text {
-      max-width: min(52rem, 90vw);
-      margin-top: clamp(.5rem, 2vh, 1.2rem);
-      font-family: "Fraunces", Georgia, "Times New Roman", serif;
-      font-style: italic;
-      font-weight: 400;
-      font-size: clamp(1.45rem, min(3.4vw, 5.6vh), 3rem);
-      line-height: 1.3;
-      letter-spacing: .02em;
-      color: var(--cream-text);
+    /* the first scene uses the same geometric sans as the Viola Ventures logo */
+    /* a soft shadow keeps the white text readable now that the video is brighter */
+    #hero h1, .hero-by, .scroll-hint { text-shadow: 0 1px 14px rgba(0,0,0,.4), 0 0 3px rgba(0,0,0,.25); }
+    #hero h1 {
+      font-family: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+      font-style: normal;
+      font-weight: 500;
+      font-size: clamp(1.4rem, min(3.9vw, 6.2vh), 3.7rem);
+      line-height: 1.25;
+      letter-spacing: .01em;
     }
-    .hero-text p { margin: 0; }
-    .hero-text p + p { margin-top: .9em; }
+
+    /* "by" + the real Viola logo (coloured V, white lettering) side by side, at the bottom of the first scene */
+    .hero-byline {
+      position: absolute;
+      left: 0; right: 0;
+      bottom: max(1.4rem, calc(env(safe-area-inset-bottom) + .8rem));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(.7rem, 1.8vw, 1.2rem);
+    }
+    .hero-by {
+      font-family: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+      font-weight: 400;
+      font-size: clamp(.95rem, min(1.6vw, 2.7vh), 1.3rem);
+      letter-spacing: .06em;
+      line-height: 1;
+    }
+    .hero-logo { display: block; line-height: 0; transition: opacity .2s; }
+    .hero-logo:hover { opacity: .8; }
+    .hero-logo img { height: clamp(1.8rem, min(4.6vw, 6vh), 3.1rem); width: auto; display: block; }
 
     /* SCROLL + two chevrons, all one link down to the card */
     .scroll-hint {
@@ -120,7 +136,7 @@
       color: var(--cream-text);
     }
     .scroll-hint .word {
-      font-family: "Helvetica Neue", Arial, sans-serif;
+      font-family: "Montserrat", "Helvetica Neue", Arial, sans-serif;
       font-size: clamp(.7rem, .6rem + .35vw, 1rem);
       font-weight: 500;
       letter-spacing: .42em;
@@ -366,16 +382,19 @@
   <!-- Section 1: headline + scroll arrows -->
   <section id="hero">
     <div class="hero-inner">
-      <a class="hero-logo" href="https://www.viola-group.com/fund/violaventures/" target="_blank" rel="noopener" aria-label="Viola Ventures website">
-        <img src="images/logo-viola-ventures-color.png" alt="Viola Ventures" width="960" height="325">
-      </a>
-
       <h1>It's time to change the frequency</h1>
 
       <a class="scroll-hint" href="#gift" aria-label="Scroll down">
         <span class="word">Scroll</span>
         <svg viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l9 8 9-8"/></svg>
         <svg viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l9 8 9-8"/></svg>
+      </a>
+    </div>
+
+    <div class="hero-byline">
+      <span class="hero-by">Given to you by</span>
+      <a class="hero-logo" href="https://www.viola-group.com/fund/violaventures/" target="_blank" rel="noopener" aria-label="Viola Ventures website">
+        <img src="images/logo-viola-ventures-color.png" alt="Viola Ventures" width="960" height="325">
       </a>
     </div>
   </section>
@@ -514,6 +533,57 @@
     addEventListener('scroll', measure, { passive: true });
     addEventListener('resize', measure);
     measure();
+
+    // ---- Two scenes, one move each: while the card fits on screen, any scroll / swipe / key press
+    //      goes straight to the other scene (down = card, up = first scene). ----
+    const root = document.documentElement;
+    const maxY = () => Math.max(0, root.scrollHeight - innerHeight);
+    let locked = false, lastFit = root.classList.contains('fit');
+    function go(top) {
+      if (locked) return;
+      locked = true;
+      scrollTo({ top, behavior: reduce ? 'auto' : 'smooth' });
+      setTimeout(() => { locked = false; }, reduce ? 50 : 900);
+    }
+    const goDown = () => { if (scrollY < maxY() - 1) go(maxY()); };
+    const goUp = () => { if (scrollY > 1) go(0); };
+    const isFit = () => root.classList.contains('fit');
+
+    addEventListener('wheel', e => {
+      if (!isFit() || e.ctrlKey) return;
+      e.preventDefault();                                  // no half-way scrolling, no snap-back
+      if (Math.abs(e.deltaY) < 4) return;
+      e.deltaY > 0 ? goDown() : goUp();
+    }, { passive: false });
+
+    let touchY = null;
+    addEventListener('touchstart', e => { touchY = e.touches[0].clientY; }, { passive: true });
+    addEventListener('touchend', e => {
+      if (touchY === null || !isFit()) { touchY = null; return; }
+      const dy = touchY - e.changedTouches[0].clientY;
+      touchY = null;
+      if (Math.abs(dy) < 30) return;
+      dy > 0 ? goDown() : goUp();
+    }, { passive: true });
+
+    addEventListener('keydown', e => {
+      if (!isFit() || e.altKey || e.ctrlKey || e.metaKey) return;
+      if (/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) return;
+      if (['ArrowDown', 'PageDown', 'End'].includes(e.key) || (e.key === ' ' && !e.shiftKey)) { e.preventDefault(); goDown(); }
+      else if (['ArrowUp', 'PageUp', 'Home'].includes(e.key) || (e.key === ' ' && e.shiftKey)) { e.preventDefault(); goUp(); }
+    });
+
+    document.querySelector('.scroll-hint').addEventListener('click', e => {
+      if (!isFit()) return;
+      e.preventDefault(); goDown();
+    });
+
+    // if the layout switches into "two scenes" mode while parked half-way (e.g. after a rotate), settle on the nearer scene
+    addEventListener('resize', () => {
+      const f = isFit();
+      if (f && !lastFit) scrollTo({ top: scrollY > maxY() / 2 ? maxY() : 0, behavior: 'auto' });
+      lastFit = f;
+    });
   </script>
 </body>
 </html>
