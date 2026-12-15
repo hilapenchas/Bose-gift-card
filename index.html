@@ -60,6 +60,11 @@
     html { scroll-snap-type: y proximity; }
     #hero, #gift { scroll-snap-align: start; }
 
+    /* the card scene starts partway up the opening screen, so it takes a much shorter scroll to reach it;
+       the empty part of the scene lets clicks through to what is underneath */
+    #gift { margin-top: -30vh; margin-top: -30svh; pointer-events: none; }
+    .card { pointer-events: auto; }
+
     /* headline + SCROLL + arrows, centred on the screen both ways */
     .hero-inner {
       display: flex;
@@ -452,9 +457,9 @@
       // where the card sits on screen, ignoring its own animation offset
       const h = card.offsetHeight;
       const cardTop = gift.getBoundingClientRect().top + (gift.offsetHeight - h) / 2;
-      // 0 when the card's top edge first peeks in at the bottom of the screen,
+      // 0 until the card's top edge reaches 70% of the way down the screen,
       // 1 once the card has risen about halfway up the screen (a short scroll = a quick entrance)
-      const t = Math.min(1, Math.max(0, (innerHeight - cardTop) / ((innerHeight / 2 + h / 2) * 0.55)));
+      const t = Math.min(1, Math.max(0, (innerHeight * 0.7 - cardTop) / ((innerHeight / 2 + h / 2) * 0.55)));
       target = reduce ? 1 : ease(t);
       if (!raf) raf = requestAnimationFrame(tick);
     }
