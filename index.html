@@ -125,6 +125,14 @@
     /* ---------- Holiday gift card ---------- */
     .card-stage { perspective: 1400px; }
 
+    /* when the card fits on screen it is pinned to the exact centre of the window (across and down),
+       and the scroll only brings it in; a card taller than the window simply scrolls instead */
+    .fit .card-stage {
+      position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+      display: grid; place-items: center;
+      z-index: 2; pointer-events: none;
+    }
+
     .card {
       /* everything inside is sized in cqw so it scales with the card */
       container-type: inline-size;
@@ -448,6 +456,7 @@
 
     function apply() {
       card.style.opacity = cur;
+      card.style.pointerEvents = (cur < 0.6 && document.documentElement.classList.contains('fit')) ? 'none' : 'auto';
       card.style.transform = cur >= 1
         ? 'none'                                          // settled: no leftover transform (keeps text crisp)
         : `translate3d(0, ${(1 - cur) * 90}px, 0) scale(${0.97 + 0.03 * cur})`;
@@ -460,16 +469,24 @@
       if (cur !== target) raf = requestAnimationFrame(tick);
     }
     function measure() {
-      // where the card sits on screen, ignoring its own animation offset
       const h = card.offsetHeight;
-      const cardTop = gift.getBoundingClientRect().top + (gift.offsetHeight - h) / 2;
-      // 0 until the card's top edge reaches 70% of the way down the screen,
-      // 1 once the card has risen about halfway up the screen (a short scroll = a quick entrance)
-      const t = Math.min(1, Math.max(0, (innerHeight * 0.7 - cardTop) / ((innerHeight / 2 + h / 2) * 0.55)));
+      const fit = h <= innerHeight - 16;                  // does the whole card fit on screen?
+      document.documentElement.classList.toggle('fit', fit);
+      let t;
+      if (fit) {
+        // pinned to the centre: progress comes from how far down the page you are
+        const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+        t = Math.min(1, Math.max(0, (scrollY - max * 0.08) / (max * 0.5)));
+      } else {
+        // taller than the screen: it scrolls normally, so use where it sits on screen.
+        // 0 until the card's top edge reaches 70% of the way down the screen,
+        // 1 once it has risen about halfway up (a short scroll = a quick entrance)
+        const cardTop = gift.getBoundingClientRect().top + (gift.offsetHeight - h) / 2;
+        t = Math.min(1, Math.max(0, (innerHeight * 0.7 - cardTop) / ((innerHeight / 2 + h / 2) * 0.55)));
+      }
       target = reduce ? 1 : ease(t);
       if (!raf) raf = requestAnimationFrame(tick);
-    }
-    apply();
+    }    apply();
     addEventListener('scroll', measure, { passive: true });
     addEventListener('resize', measure);
     measure();
