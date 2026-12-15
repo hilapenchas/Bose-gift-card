@@ -227,6 +227,8 @@
       white-space: nowrap;
     }
     .signoff img { height: 5.4cqw; width: auto; display: block; }
+    .logo-link { display: block; line-height: 0; cursor: pointer; transition: opacity .2s; }
+    .logo-link:hover { opacity: .75; }
 
     .card-tree { display: none; }
 
@@ -333,7 +335,9 @@
           <div class="signoff">
             <span class="yours">Yours,</span>
 
-            <img src="images/logo-viola-ventures.png" alt="Viola Ventures">
+            <a class="logo-link" href="https://www.viola-group.com/fund/violaventures/" target="_blank" rel="noopener" aria-label="Viola Ventures website">
+              <img src="images/logo-viola-ventures.png" alt="Viola Ventures">
+            </a>
           </div>
         </div>
       </div>
