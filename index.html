@@ -54,11 +54,11 @@
     }
 
     /* ---------- Hero ---------- */
-    #hero, #middle { --cream-text: #ffffff; color: var(--cream-text); }
+    #hero { --cream-text: #ffffff; color: var(--cream-text); }
 
-    /* each screen settles into place, so one scroll moves you one screen */
+    /* each scene settles into place, so one scroll moves you one scene */
     html { scroll-snap-type: y proximity; }
-    #hero, #middle, #gift { scroll-snap-align: start; }
+    #hero, #gift { scroll-snap-align: start; }
 
     /* headline + SCROLL + arrows, centred on the screen both ways */
     .hero-inner {
@@ -212,54 +212,30 @@
       transition: background .2s;
     }
     .btn:hover { background: #0e5d4a; }
-    .redeem [hidden] { display: none !important; }
+    .btn[hidden] { display: none; }
     button.btn { border: 0; font-family: inherit; cursor: pointer; text-align: center; }
 
-    /* ---- Redeem pop-up (sits above the card, sized in rem so it reads the same on any screen) ---- */
-    .redeem {
-      position: fixed; inset: 0; z-index: 10;
-      display: grid; place-items: center; padding: 1.25rem;
-      background: rgba(0,0,0,.6);
-      opacity: 0; visibility: hidden;
-      transition: opacity .25s ease, visibility 0s linear .25s;
+    /* ---- Redeem: the button swaps, in place, for the code (and link) with copy buttons ---- */
+    .reveal[hidden], .reveal [hidden] { display: none !important; }
+    .reveal { width: 35cqw; margin-top: 1.8cqw; }
+    .reveal-row {
+      display: flex; align-items: stretch; overflow: hidden;
+      border: 1px solid var(--green); border-radius: .6cqw;
     }
-    .redeem.open { opacity: 1; visibility: visible; transition: opacity .25s ease; }
-    .redeem-panel {
-      position: relative; width: min(100%, 26rem);
-      padding: 2.25rem 1.75rem 1.75rem; text-align: center;
-      background: #fff; color: var(--green);
-      font-family: "Lexend", system-ui, sans-serif;
-      box-shadow: 0 30px 70px rgba(0,0,0,.5);
-      transform: translateY(14px); transition: transform .25s ease;
+    .reveal-row + .reveal-row { margin-top: .7cqw; }
+    .reveal-value {
+      flex: 1; min-width: 0; padding: 1cqw .8cqw; text-align: center;
+      font-size: 1.05cqw; font-weight: 500; letter-spacing: .14em; line-height: 1.4;
+      color: var(--green); text-decoration: none; overflow-wrap: anywhere; user-select: all;
     }
-    .redeem.open .redeem-panel { transform: none; }
-    .redeem-panel h3 { margin: 0 0 .35rem; font-family: "Sacramento", cursive; font-weight: 400; font-size: 2.6rem; line-height: 1; }
-    .redeem-panel p { margin: 0 0 1.25rem; font-size: .9rem; line-height: 1.5; }
-    .redeem-close {
-      position: absolute; top: .5rem; right: .6rem; width: 2.25rem; height: 2.25rem;
-      border: 0; background: none; color: var(--green); font-size: 1.6rem; line-height: 1; cursor: pointer;
+    a.reveal-value { text-decoration: underline; text-underline-offset: .25em; letter-spacing: .04em; }
+    .reveal-copy {
+      flex: none; min-width: 7.6cqw; padding: 0 1.2cqw; border: 0; cursor: pointer;
+      background: var(--green); color: #fff; font: 500 .85cqw "Lexend", sans-serif;
+      letter-spacing: .2em; text-transform: uppercase; transition: background .2s;
     }
-    .redeem-row {
-      display: flex; align-items: stretch; margin-top: .75rem;
-      border: 1px solid rgba(11,74,59,.35);
-    }
-    .redeem-value {
-      flex: 1; min-width: 0; padding: .85rem .9rem; text-align: left;
-      font-size: 1rem; font-weight: 500; letter-spacing: .06em;
-      overflow-wrap: anywhere; user-select: all;
-    }
-    .redeem-copy {
-      flex: none; padding: 0 1.1rem; border: 0; background: var(--green); color: #fff;
-      font: 500 .75rem "Lexend", sans-serif; letter-spacing: .18em; text-transform: uppercase; cursor: pointer;
-      transition: background .2s;
-    }
-    .redeem-copy:hover { background: #0e5d4a; }
-    .redeem-copy.done { background: #2d7a4f; }
-    .redeem-open {
-      display: inline-block; margin-top: 1rem; color: var(--green);
-      font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; text-underline-offset: .25em;
-    }
-
+    .reveal-copy:hover { background: #0e5d4a; }
+    .reveal-copy.done { background: #2d7a4f; }
     .copy .closing {
       margin-top: 1.4cqw;
       font-size: 1.5cqw;
@@ -325,6 +301,11 @@
         border-radius: 1.6cqw;
         font-size: 3cqw;
       }
+      .reveal { width: 78cqw; margin-top: 7cqw; }
+      .reveal-row { border-radius: 1.6cqw; }
+      .reveal-row + .reveal-row { margin-top: 2cqw; }
+      .reveal-value { padding: 3.4cqw 2cqw; font-size: 3.4cqw; }
+      .reveal-copy { min-width: 17cqw; padding: 0 3cqw; font-size: 2.6cqw; }
       .copy .closing { margin-top: 6cqw; font-size: 4.9cqw; line-height: 1.55; }
       .signoff { margin-top: 1cqw; gap: 4cqw; }
       .signoff .yours { font-size: 9.5cqw; }
@@ -348,17 +329,6 @@
     <div class="hero-inner">
       <h1>Something is on its way</h1>
 
-      <a class="scroll-hint" href="#middle" aria-label="Scroll down">
-        <span class="word">Scroll</span>
-        <svg viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l9 8 9-8"/></svg>
-        <svg viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l9 8 9-8"/></svg>
-      </a>
-    </div>
-  </section>
-
-  <!-- Section 2: a second screen, so it takes two scrolls to reach the card -->
-  <section id="middle">
-    <div class="hero-inner">
       <a class="scroll-hint" href="#gift" aria-label="Scroll down">
         <span class="word">Scroll</span>
         <svg viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l9 8 9-8"/></svg>
@@ -367,7 +337,7 @@
     </div>
   </section>
 
-  <!-- Section 3: the card flows in -->
+  <!-- Section 2: the card flows in -->
   <section id="gift">
     <div class="card-stage">
       <div class="card" id="card">
@@ -392,6 +362,16 @@
           </div>
 
           <button type="button" class="btn" id="redeem-btn">Redeem my gift card</button>
+          <div class="reveal" id="reveal" hidden>
+            <div class="reveal-row" id="row-code">
+              <div class="reveal-value" id="val-code"></div>
+              <button type="button" class="reveal-copy" data-copy="val-code">Copy</button>
+            </div>
+            <div class="reveal-row" id="row-link">
+              <a class="reveal-value" id="val-link" target="_blank" rel="noopener"></a>
+              <button type="button" class="reveal-copy" data-copy="val-link">Copy</button>
+            </div>
+          </div>
 
           <p class="closing">Wishing you a great year ahead,</p>
 
@@ -407,59 +387,25 @@
     </div>
   </section>
 
-  <!-- Redeem pop-up: shows the gift card code and/or link, each with a copy button -->
-  <div class="redeem" id="redeem" role="dialog" aria-modal="true" aria-labelledby="redeem-title" aria-hidden="true">
-    <div class="redeem-panel">
-      <button type="button" class="redeem-close" id="redeem-close" aria-label="Close">&times;</button>
-      <h3 id="redeem-title">Your gift card</h3>
-      <p>Copy your code or link below to redeem it.</p>
-      <div class="redeem-row" id="row-code">
-        <div class="redeem-value" id="val-code"></div>
-        <button type="button" class="redeem-copy" data-copy="val-code">Copy</button>
-      </div>
-      <div class="redeem-row" id="row-link">
-        <div class="redeem-value" id="val-link"></div>
-        <button type="button" class="redeem-copy" data-copy="val-link">Copy</button>
-      </div>
-      <a class="redeem-open" id="redeem-open" target="_blank" rel="noopener">Open link</a>
-    </div>
-  </div>
-
   <script>
-    // ===== EDIT THESE: what the Redeem pop-up shows. Leave one empty ("") to hide it. =====
+    // ===== EDIT THESE: what Redeem shows. Leave one empty ("") to hide it. =====
     const GIFT_CODE = 'XXXX-XXXX-XXXX';   // placeholder, replace with the real gift card code
     const GIFT_LINK = '';                  // e.g. 'https://example.com/redeem?c=...'
     // ======================================================================================
 
-    // ---- Redeem pop-up ----
+    // ---- Redeem: swap the button for the code / link, in place ----
     (function () {
-      const modal = document.getElementById('redeem');
       const btn = document.getElementById('redeem-btn');
-      const closeBtn = document.getElementById('redeem-close');
+      const box = document.getElementById('reveal');
       const show = (id, val) => {
-        document.getElementById('val-' + id).textContent = val;
+        const el = document.getElementById('val-' + id);
+        el.textContent = val;
+        if (id === 'link' && val) el.href = val;
         document.getElementById('row-' + id).hidden = !val;
       };
       show('code', GIFT_CODE);
       show('link', GIFT_LINK);
-      const openLink = document.getElementById('redeem-open');
-      openLink.hidden = !GIFT_LINK;
-      if (GIFT_LINK) openLink.href = GIFT_LINK;
-
-      function open() {
-        modal.classList.add('open'); modal.setAttribute('aria-hidden', 'false');
-        document.documentElement.style.overflow = 'hidden';
-        closeBtn.focus();
-      }
-      function close() {
-        modal.classList.remove('open'); modal.setAttribute('aria-hidden', 'true');
-        document.documentElement.style.overflow = '';
-        btn.focus({ preventScroll: true });
-      }
-      btn.addEventListener('click', open);
-      closeBtn.addEventListener('click', close);
-      modal.addEventListener('click', e => { if (e.target === modal) close(); });
-      addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('open')) close(); });
+      btn.addEventListener('click', () => { btn.hidden = true; box.hidden = false; });
 
       async function copyText(text) {
         try { await navigator.clipboard.writeText(text); return true; } catch (_) {}
@@ -469,14 +415,13 @@
         let ok = false; try { ok = document.execCommand('copy'); } catch (_) {}
         ta.remove(); return ok;
       }
-      modal.querySelectorAll('.redeem-copy').forEach(b => b.addEventListener('click', async () => {
+      box.querySelectorAll('.reveal-copy').forEach(b => b.addEventListener('click', async () => {
         const ok = await copyText(document.getElementById(b.dataset.copy).textContent);
-        b.textContent = ok ? 'Copied ✓' : 'Press Ctrl+C';
+        b.textContent = ok ? 'Copied \u2713' : 'Press Ctrl+C';
         b.classList.toggle('done', ok);
         setTimeout(() => { b.textContent = 'Copy'; b.classList.remove('done'); }, 1800);
       }));
     })();
-
     // ---- Background video: make sure it starts even if autoplay is skipped ----
     const v = document.getElementById('bg');
     v.muted = true;
