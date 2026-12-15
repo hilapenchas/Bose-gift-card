@@ -91,9 +91,17 @@
     }
 
     /* Viola logo above the headline, and the two lines of text below it */
-    .hero-logo { display: block; line-height: 0; margin-bottom: clamp(.9rem, 3.2vh, 1.8rem); transition: opacity .2s; }
-    .hero-logo:hover { opacity: .75; }
-    .hero-logo img { height: clamp(2.6rem, min(7vw, 9vh), 4.6rem); width: auto; display: block; }
+    /* the real (coloured) logo sits on a white plate so it reads clearly over the video */
+    .hero-logo {
+      display: block; line-height: 0;
+      margin-bottom: clamp(1rem, 3.4vh, 2rem);
+      padding: clamp(.5rem, 1.6vh, .9rem) clamp(.9rem, 2.4vw, 1.5rem);
+      background: #ffffff;
+      border-radius: .6rem;
+      transition: opacity .2s;
+    }
+    .hero-logo:hover { opacity: .85; }
+    .hero-logo img { height: clamp(2.4rem, min(6vw, 8vh), 4rem); width: auto; display: block; }
     .hero-text {
       max-width: min(52rem, 90vw);
       margin-top: clamp(.5rem, 2vh, 1.2rem);
@@ -365,7 +373,7 @@
   <section id="hero">
     <div class="hero-inner">
       <a class="hero-logo" href="https://www.viola-group.com/fund/violaventures/" target="_blank" rel="noopener" aria-label="Viola Ventures website">
-        <img src="images/logo-viola-ventures-white.png" alt="Viola Ventures" width="349" height="132">
+        <img src="images/logo-viola-ventures.png" alt="Viola Ventures" width="349" height="132">
       </a>
 
       <div class="hero-text">
