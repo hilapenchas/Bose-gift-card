@@ -105,11 +105,9 @@
       letter-spacing: .01em;
     }
 
-    /* "by" + the real Viola logo (coloured V, white lettering) side by side, at the bottom of the first scene */
+    /* "Given to you by" + the real Viola logo (coloured V, white lettering) side by side, under the headline */
     .hero-byline {
-      position: absolute;
-      left: 0; right: 0;
-      bottom: max(1.4rem, calc(env(safe-area-inset-bottom) + .8rem));
+      margin-top: clamp(1rem, 3.2vh, 1.9rem);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -128,7 +126,10 @@
 
     /* SCROLL + two chevrons, all one link down to the card */
     .scroll-hint {
-      margin-top: 1.6rem;
+      position: absolute;                 /* sits at the bottom of the first scene */
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: max(1.2rem, calc(env(safe-area-inset-bottom) + .6rem));
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -384,19 +385,19 @@
     <div class="hero-inner">
       <h1>It's time to change the frequency</h1>
 
-      <a class="scroll-hint" href="#gift" aria-label="Scroll down">
-        <span class="word">Scroll</span>
-        <svg viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l9 8 9-8"/></svg>
-        <svg viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l9 8 9-8"/></svg>
-      </a>
+      <div class="hero-byline">
+        <span class="hero-by">Given to you by</span>
+        <a class="hero-logo" href="https://www.viola-group.com/fund/violaventures/" target="_blank" rel="noopener" aria-label="Viola Ventures website">
+          <img src="images/logo-viola-ventures-color.png" alt="Viola Ventures" width="960" height="325">
+        </a>
+      </div>
     </div>
 
-    <div class="hero-byline">
-      <span class="hero-by">Given to you by</span>
-      <a class="hero-logo" href="https://www.viola-group.com/fund/violaventures/" target="_blank" rel="noopener" aria-label="Viola Ventures website">
-        <img src="images/logo-viola-ventures-color.png" alt="Viola Ventures" width="960" height="325">
-      </a>
-    </div>
+    <a class="scroll-hint" href="#gift" aria-label="Scroll down">
+      <span class="word">Scroll</span>
+      <svg viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l9 8 9-8"/></svg>
+      <svg viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l9 8 9-8"/></svg>
+    </a>
   </section>
 
   <!-- Section 2: the card flows in -->
