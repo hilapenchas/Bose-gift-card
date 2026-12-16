@@ -139,6 +139,11 @@
       letter-spacing: .06em;
       line-height: 1;
     }
+    /* on narrow screens the longer line would wrap beside the logo, so stack them: text, then logo */
+    @media (max-width: 560px) {
+      .hero-byline { flex-direction: column; gap: .7rem; }
+      .hero-by { white-space: nowrap; }
+    }
     .hero-logo { display: block; line-height: 0; transition: opacity .2s; }
     .hero-logo:hover { opacity: .8; }
     .hero-logo img { height: clamp(2.2rem, min(5.8vw, 7.5vh), 3.9rem); width: auto; display: block; }
@@ -463,10 +468,10 @@
   <!-- Section 1: headline + scroll arrows -->
   <section id="hero">
     <div class="hero-inner">
-      <h1>It's time to change the frequency</h1>
+      <h1>Zero alerts. Pure sound</h1>
 
       <div class="hero-byline">
-        <span class="hero-by">A gift from</span>
+        <span class="hero-by">A little holiday surprise from</span>
         <a class="hero-logo" href="https://www.viola-group.com/fund/violaventures/" target="_blank" rel="noopener" aria-label="Viola Ventures website">
           <img src="images/logo-viola-ventures-color.png" alt="Viola Ventures" width="960" height="325">
         </a>
