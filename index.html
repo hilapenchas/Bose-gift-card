@@ -59,6 +59,25 @@
       padding: 1.5rem;
     }
 
+    /* Small, quiet line along the left edge, reading bottom-to-top; never blocks clicks and sits in the page margin */
+    .ai-note {
+      position: fixed;
+      z-index: 5;
+      left: max(4px, env(safe-area-inset-left));
+      top: 50%;
+      transform: translateY(-50%) rotate(180deg);   /* rotate so it reads upward */
+      writing-mode: vertical-rl;
+      pointer-events: none;
+      white-space: nowrap;
+      font-family: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+      font-size: clamp(.66rem, .6rem + .15vw, .78rem);
+      font-weight: 500;
+      line-height: 1;
+      letter-spacing: .08em;
+      color: rgba(255, 255, 255, .85);
+      text-shadow: 0 0 6px rgba(0, 0, 0, .55), 0 0 2px rgba(0, 0, 0, .5);
+    }
+
     /* ---------- Hero ---------- */
     #hero { --cream-text: #ffffff; color: var(--cream-text); }
 
@@ -294,6 +313,57 @@
     }
     .reveal-copy:hover { background: #0e5d4a; }
     .reveal-copy.done { background: #2d7a4f; }
+    /* ---- Link to the Bose website, under the Redeem button / code ---- */
+    .bose-visit {
+      display: block;
+      width: 35cqw;
+      margin-top: 1.1cqw;
+      text-align: center;
+      color: var(--green);
+      font-size: 1.25cqw;
+      font-weight: 500;
+      letter-spacing: .04em;
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: .32em;
+      transition: opacity .2s;
+    }
+    .bose-visit:hover { opacity: .7; }
+    .bose-visit:focus-visible { outline: 2px solid var(--green); outline-offset: .5cqw; border-radius: .3cqw; }
+
+    /* ---- In-page viewer for the Bose website (only used where the site allows being embedded) ---- */
+    .viewer {
+      position: fixed; inset: 0; z-index: 20;
+      display: flex; flex-direction: column;
+      background: rgba(10, 18, 14, .72);
+      padding: clamp(0rem, 3vw, 2rem);
+    }
+    .viewer[hidden] { display: none; }
+    .viewer-panel {
+      flex: 1; min-height: 0; display: flex; flex-direction: column;
+      width: min(1200px, 100%); margin: 0 auto;
+      background: #fff; border-radius: .8rem; overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, .45);
+    }
+    .viewer-bar {
+      flex: none; display: flex; align-items: center; gap: .8rem;
+      padding: .55rem .8rem; background: #fff; border-bottom: 1px solid rgba(11, 74, 59, .18);
+      font-family: "Lexend", sans-serif; font-size: .8rem; color: var(--green);
+    }
+    .viewer-title { flex: 1; font-weight: 500; letter-spacing: .08em; }
+    .viewer-open { color: var(--green); text-underline-offset: .25em; white-space: nowrap; }
+    .viewer-close {
+      flex: none; width: 2.4rem; height: 2.4rem; border: 0; border-radius: .5rem; cursor: pointer;
+      background: var(--green); color: #fff; font-size: 1.1rem; line-height: 1;
+    }
+    .viewer-close:hover { background: #0e5d4a; }
+    .viewer iframe { flex: 1; min-height: 0; width: 100%; border: 0; background: #fff; }
+    html.viewer-open, html.viewer-open body { overflow: hidden; }
+    @media (max-width: 940px), (max-height: 640px) {
+      .viewer { padding: 0; }
+      .viewer-panel { border-radius: 0; width: 100%; }
+    }
+
     .copy .closing {
       margin-top: 1.4cqw;
       font-size: 1.5cqw;
@@ -364,7 +434,12 @@
       .reveal-row + .reveal-row { margin-top: 2cqw; }
       .reveal-value { padding: 3cqw 2cqw; font-size: 3.4cqw; }
       .reveal-copy { min-width: 17cqw; padding: 0 3cqw; font-size: 2.6cqw; }
-      .copy .closing { margin-top: 4cqw; font-size: 4.6cqw; line-height: 1.45; }
+      /* a full-size tap target (at least 44px tall) */
+      .bose-visit {
+        display: flex; align-items: center; justify-content: center;
+        width: 78cqw; min-height: 44px; margin-top: 1cqw; font-size: 4.1cqw;
+      }
+      .copy .closing { margin-top: 1cqw; font-size: 4.6cqw; line-height: 1.45; }
       .signoff { margin-top: 1cqw; gap: 4cqw; }
       .signoff .yours { font-size: 8.5cqw; }
       .signoff img { height: 10.5cqw; }
@@ -381,6 +456,9 @@
     <source src="Bose%20video%20new%203%20HD.mp4" type="video/mp4">
   </video>
   <div class="shade"></div>
+
+  <!-- Disclosure: the background video is AI-generated. Fixed to the left edge so it stays visible on every screen. -->
+  <div class="ai-note" role="note">This video was generated using AI.</div>
 
   <!-- Section 1: headline + scroll arrows -->
   <section id="hero">
@@ -438,6 +516,8 @@
             </div>
           </div>
 
+          <a class="bose-visit" id="bose-visit" href="https://www.bose.com/home" target="_blank" rel="noopener">Visit the Bose website <span aria-hidden="true">&#8599;</span></a>
+
           <p class="closing">Wishing you a great year ahead,</p>
 
           <div class="signoff">
@@ -451,6 +531,18 @@
       </div>
     </div>
   </section>
+
+  <!-- In-page viewer for the Bose website. Only opens when SITE.boseEmbed is true (see the script). -->
+  <div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-label="Bose website">
+    <div class="viewer-panel">
+      <div class="viewer-bar">
+        <span class="viewer-title">bose.com</span>
+        <a class="viewer-open" id="viewer-open" target="_blank" rel="noopener">Open in a new tab &#8599;</a>
+        <button type="button" class="viewer-close" id="viewer-close" aria-label="Close">&#10005;</button>
+      </div>
+      <iframe id="viewer-frame" title="Bose website" referrerpolicy="no-referrer"></iframe>
+    </div>
+  </div>
 
   <script>
     // ===== EDIT THESE: what Redeem shows. Leave one empty ("") to hide it. =====
@@ -487,6 +579,58 @@
         setTimeout(() => { b.textContent = 'Copy'; b.classList.remove('done'); }, 1800);
       }));
     })();
+    // ---- Bose website link: open it inside the page when the site allows that, otherwise in a new tab ----
+    // bose.com sends "Content-Security-Policy: frame-ancestors 'self' …", which forbids showing it inside any
+    // other site, so embedding is switched off here and the link opens a new tab (the fallback). If Bose ever
+    // lifts that, set boseEmbed to true: the link then opens the in-page viewer, and falls back to a new tab if
+    // the page has not loaded after 8 seconds.
+    const SITE = { boseUrl: 'https://www.bose.com/home', boseEmbed: false };
+    (function () {
+      const link = document.getElementById('bose-visit');
+      const viewer = document.getElementById('viewer');
+      const frame = document.getElementById('viewer-frame');
+      const openNew = document.getElementById('viewer-open');
+      const title = viewer.querySelector('.viewer-title');
+      const root = document.documentElement;
+      let timer = 0, opener = null;
+
+      function close() {
+        clearTimeout(timer);
+        viewer.hidden = true;
+        frame.removeAttribute('src');                       // stop whatever was loading
+        root.classList.remove('viewer-open');
+        if (opener) opener.focus();
+      }
+      function fallback() {
+        // try a new tab; browsers may block one that was not opened by a click, so keep the viewer and say so
+        const w = window.open(SITE.boseUrl, '_blank', 'noopener');
+        if (w) { close(); return; }
+        title.textContent = "This page can't be shown here. Please use “Open in a new tab”.";
+        openNew.style.fontWeight = '600';
+      }
+      function open() {
+        opener = link;
+        openNew.href = SITE.boseUrl;
+        title.textContent = 'bose.com';
+        openNew.style.fontWeight = '';
+        viewer.hidden = false;
+        root.classList.add('viewer-open');
+        frame.onload = () => clearTimeout(timer);
+        timer = setTimeout(fallback, 8000);
+        frame.src = SITE.boseUrl;
+        document.getElementById('viewer-close').focus();
+      }
+
+      link.addEventListener('click', e => {
+        if (!SITE.boseEmbed) return;                        // normal link: opens in a new tab
+        e.preventDefault();
+        open();
+      });
+      document.getElementById('viewer-close').addEventListener('click', close);
+      viewer.addEventListener('click', e => { if (e.target === viewer) close(); });
+      addEventListener('keydown', e => { if (e.key === 'Escape' && !viewer.hidden) close(); });
+    })();
+
     // ---- Background video: make sure it starts even if autoplay is skipped ----
     const v = document.getElementById('bg');
     v.muted = true;
@@ -556,9 +700,10 @@
     const goDown = () => { if (scrollY < maxY() - 1) go(maxY()); };
     const goUp = () => { if (scrollY > 1) go(0); };
     const isFit = () => root.classList.contains('fit');
+    const paged = () => isFit() && !root.classList.contains('viewer-open');   // not while the Bose viewer is open
 
     addEventListener('wheel', e => {
-      if (!isFit() || e.ctrlKey) return;
+      if (!paged() || e.ctrlKey) return;
       e.preventDefault();                                  // no half-way scrolling, no snap-back
       if (Math.abs(e.deltaY) < 4) return;
       e.deltaY > 0 ? goDown() : goUp();
@@ -567,7 +712,7 @@
     let touchY = null;
     addEventListener('touchstart', e => { touchY = e.touches[0].clientY; }, { passive: true });
     addEventListener('touchend', e => {
-      if (touchY === null || !isFit()) { touchY = null; return; }
+      if (touchY === null || !paged()) { touchY = null; return; }
       const dy = touchY - e.changedTouches[0].clientY;
       touchY = null;
       if (Math.abs(dy) < 30) return;
@@ -575,14 +720,14 @@
     }, { passive: true });
 
     addEventListener('keydown', e => {
-      if (!isFit() || e.altKey || e.ctrlKey || e.metaKey) return;
+      if (!paged() || e.altKey || e.ctrlKey || e.metaKey) return;
       if (/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) return;
       if (['ArrowDown', 'PageDown', 'End'].includes(e.key) || (e.key === ' ' && !e.shiftKey)) { e.preventDefault(); goDown(); }
       else if (['ArrowUp', 'PageUp', 'Home'].includes(e.key) || (e.key === ' ' && e.shiftKey)) { e.preventDefault(); goUp(); }
     });
 
     document.querySelector('.scroll-hint').addEventListener('click', e => {
-      if (!isFit()) return;
+      if (!paged()) return;
       e.preventDefault(); goDown();
     });
 
