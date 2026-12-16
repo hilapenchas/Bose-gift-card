@@ -59,25 +59,6 @@
       padding: 1.5rem;
     }
 
-    /* Small, quiet line along the left edge, reading bottom-to-top; never blocks clicks and sits in the page margin */
-    .ai-note {
-      position: fixed;
-      z-index: 5;
-      left: max(4px, env(safe-area-inset-left));
-      top: 50%;
-      transform: translateY(-50%) rotate(180deg);   /* rotate so it reads upward */
-      writing-mode: vertical-rl;
-      pointer-events: none;
-      white-space: nowrap;
-      font-family: "Montserrat", "Helvetica Neue", Arial, sans-serif;
-      font-size: clamp(.66rem, .6rem + .15vw, .78rem);
-      font-weight: 500;
-      line-height: 1;
-      letter-spacing: .08em;
-      color: rgba(255, 255, 255, .85);
-      text-shadow: 0 0 6px rgba(0, 0, 0, .55), 0 0 2px rgba(0, 0, 0, .5);
-    }
-
     /* ---------- Hero ---------- */
     #hero { --cream-text: #ffffff; color: var(--cream-text); }
 
@@ -462,8 +443,7 @@
   </video>
   <div class="shade"></div>
 
-  <!-- Disclosure: the background video is AI-generated. Fixed to the left edge so it stays visible on every screen. -->
-  <div class="ai-note" role="note">This video was generated using AI.</div>
+
 
   <!-- Section 1: headline + scroll arrows -->
   <section id="hero">
